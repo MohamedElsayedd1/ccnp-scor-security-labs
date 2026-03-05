@@ -1,0 +1,99 @@
+HQ
+
+crypto isakmp policy 10
+ encryption aes
+ hash sha256
+ authentication pre-share
+ group 5
+ lifetime 86400
+
+crypto isakmp key CCNPSEC address 11.2.0.2
+
+crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
+ mode tunnel
+
+ip access-list extended VPN-TRAFFIC
+ permit ip 192.168.10.0 0.0.0.255 192.168.30.0 0.0.0.255
+ permit ip 192.168.10.0 0.0.0.255 192.168.40.0 0.0.0.255
+ permit ip 192.168.10.0 0.0.0.255 192.168.60.0 0.0.0.255
+ permit ip 192.168.20.0 0.0.0.255 192.168.30.0 0.0.0.255
+ permit ip 192.168.20.0 0.0.0.255 192.168.40.0 0.0.0.255
+ permit ip 192.168.20.0 0.0.0.255 192.168.60.0 0.0.0.255
+ permit ip 192.168.50.0 0.0.0.255 192.168.30.0 0.0.0.255
+ permit ip 192.168.50.0 0.0.0.255 192.168.40.0 0.0.0.255
+ permit ip 192.168.50.0 0.0.0.255 192.168.60.0 0.0.0.255
+
+crypto map VPN-MAP 10 ipsec-isakmp
+ set peer 11.2.0.2
+ set transform-set VPN-SET
+ match address VPN-TRAFFIC
+
+interface s1/0
+ crypto map VPN-MAP
+
+ip access-list extended NAT-EXEMPT
+ deny ip 192.168.10.0 0.0.0.255 192.168.30.0 0.0.0.255
+ deny ip 192.168.10.0 0.0.0.255 192.168.40.0 0.0.0.255
+ deny ip 192.168.10.0 0.0.0.255 192.168.60.0 0.0.0.255
+ deny ip 192.168.20.0 0.0.0.255 192.168.30.0 0.0.0.255
+ deny ip 192.168.20.0 0.0.0.255 192.168.40.0 0.0.0.255
+ deny ip 192.168.20.0 0.0.0.255 192.168.60.0 0.0.0.255
+ deny ip 192.168.50.0 0.0.0.255 192.168.30.0 0.0.0.255
+ deny ip 192.168.50.0 0.0.0.255 192.168.40.0 0.0.0.255
+ deny ip 192.168.50.0 0.0.0.255 192.168.60.0 0.0.0.255
+ permit ip 192.168.10.0 0.0.0.255 any
+ permit ip 192.168.20.0 0.0.0.255 any
+ permit ip 192.168.50.0 0.0.0.255 any
+
+ip nat inside source list NAT-EXEMPT interface s1/0 overload
+
+------------------------
+
+Branch 
+
+crypto isakmp policy 10
+ encryption aes
+ hash sha256
+ authentication pre-share
+ group 5
+ lifetime 86400
+
+crypto isakmp key CCNPSEC address 11.0.0.2
+
+crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
+ mode tunnel
+
+ip access-list extended VPN-TRAFFIC
+ permit ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit ip 192.168.30.0 0.0.0.255 192.168.20.0 0.0.0.255
+ permit ip 192.168.30.0 0.0.0.255 192.168.50.0 0.0.0.255
+ permit ip 192.168.40.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit ip 192.168.40.0 0.0.0.255 192.168.20.0 0.0.0.255
+ permit ip 192.168.40.0 0.0.0.255 192.168.50.0 0.0.0.255
+ permit ip 192.168.60.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit ip 192.168.60.0 0.0.0.255 192.168.20.0 0.0.0.255
+ permit ip 192.168.60.0 0.0.0.255 192.168.50.0 0.0.0.255
+
+crypto map VPN-MAP 10 ipsec-isakmp
+ set peer 11.0.0.2
+ set transform-set VPN-SET
+ match address VPN-TRAFFIC
+
+interface s1/0
+ crypto map VPN-MAP
+
+ip access-list extended NAT-EXEMPT
+ deny ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255
+ deny ip 192.168.30.0 0.0.0.255 192.168.20.0 0.0.0.255
+ deny ip 192.168.30.0 0.0.0.255 192.168.50.0 0.0.0.255
+ deny ip 192.168.40.0 0.0.0.255 192.168.10.0 0.0.0.255
+ deny ip 192.168.40.0 0.0.0.255 192.168.20.0 0.0.0.255
+ deny ip 192.168.40.0 0.0.0.255 192.168.50.0 0.0.0.255
+ deny ip 192.168.60.0 0.0.0.255 192.168.10.0 0.0.0.255
+ deny ip 192.168.60.0 0.0.0.255 192.168.20.0 0.0.0.255
+ deny ip 192.168.60.0 0.0.0.255 192.168.50.0 0.0.0.255
+ permit ip 192.168.30.0 0.0.0.255 any
+ permit ip 192.168.40.0 0.0.0.255 any
+ permit ip 192.168.60.0 0.0.0.255 any
+
+ip nat inside source list NAT-EXEMPT interface s1/0 overload
