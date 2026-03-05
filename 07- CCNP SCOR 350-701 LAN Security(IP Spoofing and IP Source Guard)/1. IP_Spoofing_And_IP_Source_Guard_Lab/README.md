@@ -68,7 +68,7 @@ This repository provides a comprehensive hands-on lab for understanding **IP Spo
 
 ## 🌐 Lab Topology
 
-![Network Topology](topology.png)
+![Network Topology](topolgy.png)
 
 ### Topology Overview
 
